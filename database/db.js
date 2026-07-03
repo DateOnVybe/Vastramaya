@@ -4,8 +4,8 @@ const { Client } = pkg;
 const database = new Client({
   user: "postgres",
   host: "localhost",
-  database: "mern_ecommerce_store",
-  password: "12345678",
+  database: "postgres",
+  password: "ayush",
   port: 5432,
 });
 
