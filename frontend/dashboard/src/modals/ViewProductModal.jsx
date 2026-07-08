@@ -64,4 +64,3 @@ const ViewProductModal = ({ selectedProduct }) => {
   );
 };
 
-export default ViewProductModal;
