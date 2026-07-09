@@ -16,16 +16,30 @@ const UpdateProductModal = ({ selectedProduct }) => {
     stock: "",
   });
 
-  const categoryOptions = [
-    "Electronics",
-    "Fashion",
-    "Home & Garden",
-    "Sports",
-    "Books",
-    "Beauty",
-    "Automotive",
-    "Kids & Baby",
-  ];
+const categoryOptions = [
+  "Silk Sarees",
+  "Cotton Sarees",
+  "Banarasi Sarees",
+  "Kanjivaram Sarees",
+  "Chiffon Sarees",
+  "Georgette Sarees",
+  "Linen Sarees",
+  "Organza Sarees",
+  "Designer Sarees",
+  "Bridal Sarees",
+  "Party Wear Sarees",
+  "Casual Sarees",
+  "Printed Sarees",
+  "Handloom Sarees",
+  "Embroidered Sarees",
+  "Lehenga Sarees",
+  "Half & Half Sarees",
+  "Bandhani Sarees",
+  "Paithani Sarees",
+  "Tant Sarees",
+  "Net Sarees",
+  "Khadi Sarees",
+];
 
   useEffect(() => {
     if (selectedProduct) {

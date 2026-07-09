@@ -18,6 +18,8 @@ import { useSelector } from "react-redux";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { getUser } from "./store/slices/authSlice";
+import { fetchAllUsers, getDashboardStats } from "./store/slices/adminSlice";
+import { fetchAllProducts } from "./store/slices/productsSlice";
 
 function App() {
    const {openedComponent} = useSelector((state) => state.extra);
@@ -26,6 +28,13 @@ function App() {
      useEffect(()=>{
       dispatch(getUser());
      },[]);
+
+       useEffect(()=>{
+        if(isAuthenticated){
+          dispatch(getDashboardStats());
+          dispatch(fetchAllProducts());
+        }
+     },[isAuthenticated]);
    const renderDashboardContent = () => {
     switch (openedComponent) {
       case "Dashboard":
