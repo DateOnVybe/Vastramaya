@@ -10,7 +10,7 @@ import CartSidebar from "./components/Layout/CartSidebar";
 import ProfilePanel from "./components/Layout/ProfilePanel";
 import LoginModal from "./components/Layout/LoginModal";
 import Footer from "./components/Layout/Footer";
-
+import {IntroAnimation} from "./components/Layout/IntroAnimation";
 // Pages
 import Index from "./pages/Home";
 import Products from "./pages/Products";
@@ -29,6 +29,7 @@ const App = () => {
       <ThemeProvider>
         <BrowserRouter>
           <div className="min-h-screen bg-background">
+            <IntroAnimation />
             <Navbar />
             <Sidebar />
             <SearchOverlay />

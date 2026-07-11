@@ -1,116 +1,108 @@
-import React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
-
+import { ArrowRight } from "lucide-react";
+import { SLIDES } from "../../data/heroSlides";
 const HeroSlider = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  const slides = [
-    {
-      id: 1,
-      title: "Premium Electronics",
-      subtitle: "Discover the latest tech innovations",
-      description:
-        "Up to 50% off on premium headphones, smartwatches, and more",
-      image: "./electronics.jpg",
-      cta: "Shop Electronics",
-      url: "/products?category=Electronics",
-    },
-    {
-      id: 2,
-      title: "Fashion Forward",
-      subtitle: "Style meets comfort",
-      description: "New arrivals in designer clothing and accessories",
-      image: "./fashion.jpg",
-      cta: "Explore Fashion",
-      url: "/products?category=Fashion",
-    },
-    {
-      id: 3,
-      title: "Home & Garden",
-      subtitle: "Transform your space",
-      description: "Beautiful furniture and decor for every home",
-      image: "./furniture.jpg",
-      cta: "Shop Home",
-      url: `/products?category=Home & Garden`,
-    },
-  ];
+  const [i, setI] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 8000);
+    const timer = setInterval(() => setI((n) => (n + 1) % SLIDES.length), 6000);
     return () => clearInterval(timer);
   }, []);
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
-  const slide = slides[currentSlide];
+  const slide = SLIDES[i];
 
   return (
-    <div className="relative h-[70vh] overflow-hidden rounded-2xl">
-      {/* Single Active Slide */}
-      <div className="relative h-full">
-        <div className="absolute inset-0 bg-cover bg-center transition-all duration-1000"
-          style={{ backgroundImage: `url(${slide.image})` }}
-        />
-        <div className="absolute inset-0 glass" />
-        <div className="relative h-full flex items-center justify-center text-center px-6">
-          <div className="max-w-3xl animate-fade-in-up">
-            <h3 className="text-lg font-medium text-primary mb-2">
-              {slide.subtitle}
-            </h3>
-            <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-4">
-              {slide.title}
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              {slide.description}
-            </p>
-            <Link
-              to={slide.url}
-              className="px-8 py-4 gradient-primary text-primary-foreground rounded-lg hover:glow-on-hover animate-smooth font-semibold text-lg"
+    <section className="relative overflow-hidden bg-[#FBF8F3]">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center px-4 md:px-6 pt-10 pb-16 md:py-20 min-h-[80vh]">
+        {/* Text column */}
+        <div className="relative z-10 order-2 md:order-1 max-w-xl">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={slide.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.6 }}
             >
-              {slide.cta}
-            </Link>
+              <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#D4AF37] mb-5">
+                {slide.eyebrow}
+              </p>
+              <h1
+                className="text-4xl sm:text-5xl md:text-6xl leading-[1.05] text-[#2A2420]"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              >
+                {slide.title}
+              </h1>
+              <p className="mt-6 text-lg text-[#8C8577] max-w-md">{slide.subtitle}</p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to={slide.url}
+                  className="inline-flex items-center gap-2 bg-[#8B1E3F] text-white px-7 py-4
+                    text-sm font-semibold uppercase tracking-wider hover:bg-[#6E1731] transition-all group"
+                >
+                  {slide.cta}
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/shop"
+                  className="inline-flex items-center gap-2 border border-[#2A2420]/25 text-[#2A2420] px-7 py-4
+                    text-sm font-semibold uppercase tracking-wider hover:border-[#2A2420] transition-colors"
+                >
+                  Shop All
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Progress dashes */}
+          <div className="flex gap-2 mt-10">
+            {SLIDES.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setI(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className={`h-[2px] transition-all duration-500 ${
+                  idx === i ? "w-12 bg-[#8B1E3F]" : "w-6 bg-[#E7DFD1]"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Image column */}
+        <div className="relative order-1 md:order-2 aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-lg bg-[#EFE8DA]">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={slide.id}
+              src={slide.image}
+              alt={slide.title}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.1, ease: [0.4, 0, 0.2, 1] }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </AnimatePresence>
+
+          <div className="absolute -bottom-8 -left-8 hidden md:flex items-center gap-4
+            bg-white border border-[#EFE8DA] px-6 py-4 rounded-md shadow-md">
+            <div
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#D4AF37]/15 text-[#8A6D1F] text-lg"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
+              V
+            </div>
+            <div>
+              <p className="text-xs uppercase tracking-widest text-[#8C8577]">Since 2018</p>
+              <p className="text-sm font-semibold text-[#2A2420]">50,000+ women adorned</p>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Arrows */}
-      <button
-        onClick={prevSlide}
-        className="hidden sm:block absolute left-6 top-1/2 transform -translate-y-1/2 p-3 glass-card hover:glow-on-hover animate-smooth"
-      >
-        <ChevronLeft className="w-6 h-6 text-primary" />
-      </button>
-      <button
-        onClick={nextSlide}
-        className="hidden sm:block absolute right-6 top-1/2 transform -translate-y-1/2 p-3 glass-card hover:glow-on-hover animate-smooth"
-      >
-        <ChevronRight className="w-6 h-6 text-primary" />
-      </button>
-
-      {/* Dots */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentSlide
-                ? "bg-primary glow-primary"
-                : "bg-white/30 hover:bg-white/50"
-            }`}
-          />
-        ))}
-      </div>
-    </div>
+    </section>
   );
 };
 

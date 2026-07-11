@@ -20,7 +20,7 @@ const Sidebar = () => {
     { name: "FAQ", icon: HelpCircle, path: "/faq" },
     { name: "Contact", icon: Phone, path: "/contact" },
     { name: "Cart", icon: ShoppingCart, path: "/cart" },
-    authUser && { name: "My Orders", icon: List, path: "/orders" },
+    // authUser && { name: "My Orders", icon: List, path: "/orders" },
   ];
 
   return <></>;

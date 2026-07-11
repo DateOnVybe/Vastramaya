@@ -1,83 +1,111 @@
 import { Link } from "react-router-dom";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Facebook,
-  Twitter,
-  Instagram,
-  Youtube,
-} from "lucide-react";
+import { Mail, Phone, MapPin, Instagram, Facebook, Youtube, ArrowUp } from "lucide-react";
+
+const FOOTER_LINKS = {
+  shop: [
+    { name: "New Arrivals", path: "/new-arrivals" },
+    { name: "Best Sellers", path: "/best-sellers" },
+    { name: "Bridal", path: "/bridal" },
+    { name: "Festival", path: "/festival" },
+    { name: "Track Order", path: "/track-order" },
+  ],
+  company: [
+    { name: "Our Story", path: "/about" },
+    { name: "Contact Us", path: "/contact" },
+    { name: "Journal", path: "/journal" },
+    { name: "Careers", path: "/careers" },
+    { name: "Press", path: "/press" },
+  ],
+  support: [
+    { name: "FAQs", path: "/faq" },
+    { name: "Shipping Policy", path: "/shipping" },
+    { name: "Returns & Refunds", path: "/returns" },
+    { name: "Size & Care Guide", path: "/size-guide" },
+    { name: "Privacy Policy", path: "/privacy" },
+    { name: "Terms & Conditions", path: "/terms" },
+  ],
+};
+
+const SOCIAL_LINKS = [
+  { icon: Instagram, href: "#", label: "Instagram" },
+  { icon: Facebook, href: "#", label: "Facebook" },
+  { icon: Youtube, href: "#", label: "YouTube" },
+];
+
+const PAYMENT_BADGES = ["VISA", "MC", "UPI", "RZP"];
 
 const Footer = () => {
-  const footerLinks = {
-    company: [
-      { name: "About Us", path: "/about" },
-      { name: "Careers", path: "#" },
-      { name: "Press", path: "#" },
-      { name: "Blog", path: "#" },
-    ],
-    customer: [
-      { name: "Contact Us", path: "/contact" },
-      { name: "FAQ", path: "/faq" },
-      { name: "Shipping Info", path: "#" },
-      { name: "Returns", path: "#" },
-    ],
-    legal: [
-      { name: "Privacy Policy", path: "#" },
-      { name: "Terms of Service", path: "#" },
-      { name: "Cookie Policy", path: "#" },
-      { name: "Security", path: "#" },
-    ],
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Instagram, href: "#", label: "Instagram" },
-    { icon: Youtube, href: "#", label: "YouTube" },
-  ];
-
   return (
-    <footer className="glass border-t border-[hsla(var(--glass-border))] mt-16">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          {/* Brand & Contact */}
-          <div className="lg:col-span-1">
-            <h2 className="text-2xl font-bold gradient-primary bg-clip-text text-transparent mb-4">
-              ShopMate
-            </h2>
-            <p className="text-muted-foreground mb-6">
-              Your trusted partner for online shopping. Discover amazing
-              products with exceptional quality and service.
+    <footer className="relative bg-[#2A1F1E] text-[#E8E1D6]">
+      <div className="h-[3px] bg-[#8B1E3F]" />
+
+      <div className="max-w-7xl mx-auto px-4 md:px-6 pt-14 pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-1">
+            <div
+              className="text-2xl tracking-[0.1em] text-[#F5F1E8]"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
+              VASTRAMAYA
+            </div>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] mt-1">
+              Weaves of Elegance
             </p>
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3 text-muted-foreground">
-                <Mail className="w-5 h-5 text-primary" />
-                <span>support@shopmate.com</span>
-              </div>
-              <div className="flex items-center space-x-3 text-muted-foreground">
-                <Phone className="w-5 h-5 text-primary" />
-                <span>+1 (555) 123-4567</span>
-              </div>
-              <div className="flex items-center space-x-3 text-muted-foreground">
-                <MapPin className="w-5 h-5 text-primary" />
-                <span>San Francisco, CA</span>
-              </div>
+            <p className="text-sm text-[#B8AFA0] mt-4 max-w-xs leading-relaxed">
+              A house of couture sarees, celebrating the timeless craftsmanship of India's finest
+              weavers.
+            </p>
+
+            <div className="flex items-center gap-3 mt-5">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  className="w-9 h-9 flex items-center justify-center rounded-full border border-[#4A3E3B]
+                    text-[#E8E1D6] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
+                >
+                  <social.icon size={15} />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Company Links */}
+          {/* Shop */}
           <div>
-            <h3 className="text-lg font-semibold text-foreground mb-4">
+            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-[#D4AF37] mb-4">
+              Shop
+            </h3>
+            <ul className="space-y-2.5">
+              {FOOTER_LINKS.shop.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.path}
+                    className="text-sm text-[#B8AFA0] hover:text-[#F5F1E8] transition-colors"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-[#D4AF37] mb-4">
               Company
             </h3>
-            <ul className="space-y-2">
-              {footerLinks.company.map((link) => (
+            <ul className="space-y-2.5">
+              {FOOTER_LINKS.company.map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.path}
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="text-sm text-[#B8AFA0] hover:text-[#F5F1E8] transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -86,36 +114,17 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Customer Service */}
+          {/* Support */}
           <div>
-            <h3 className="text-lg font-semibold text-foreground mb-4">
-              Customer Service
+            <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-[#D4AF37] mb-4">
+              Support
             </h3>
-            <ul className="space-y-2">
-              {footerLinks.customer.map((link) => (
+            <ul className="space-y-2.5">
+              {FOOTER_LINKS.support.map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.path}
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h3 className="text-lg font-semibold text-foreground mb-4">
-              Legal
-            </h3>
-            <ul className="space-y-2">
-              {footerLinks.legal.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    to={link.path}
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="text-sm text-[#B8AFA0] hover:text-[#F5F1E8] transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -125,56 +134,52 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Newsletter Signup */}
-        <div className="glass-panel mb-12">
-          <div className="text-center mb-6">
-            <h3 className="text-xl font-semibold text-foreground mb-2">
-              Stay Connected
-            </h3>
-            <p className="text-muted-foreground">
-              Subscribe to our newsletter for exclusive offers and updates
-            </p>
-          </div>
-          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 px-4 py-3 bg-secondary border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-foreground placeholder-muted-foreground"
-            />
-            <button
-              type="submit"
-              className="px-6 py-3 gradient-primary text-primary-foreground rounded-lg hover:glow-on-hover animate-smooth font-semibold"
-            >
-              Subscribe
-            </button>
-          </form>
-        </div>
-
-        {/* Social Links & Copyright */}
-        <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-[hsla(var(--glass-border))]">
-          <div className="flex items-center space-x-4 mb-4 md:mb-0">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                className="p-2 glass-card hover:glow-on-hover animate-smooth"
-              >
-                <social.icon className="w-5 h-5 text-primary" />
-              </a>
-            ))}
+        {/* Bottom bar */}
+        <div className="border-t border-[#4A3E3B] mt-10 pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#B8AFA0]">
+            <span className="flex items-center gap-1.5">
+              <Mail size={13} /> care@vastramaya.com
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Phone size={13} /> +91 98765 43210
+            </span>
+            <span className="flex items-center gap-1.5">
+              <MapPin size={13} /> Mumbai, India
+            </span>
           </div>
 
-          <div className="text-center md:text-right">
-            <p className="text-muted-foreground text-sm">
-              © 2024 ShopMate. All rights reserved.
-            </p>
-            <p className="text-muted-foreground text-xs mt-1">
-              Developed By CodeWithZeeshu
-            </p>
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#8C8577]">
+              Secure Payments
+            </span>
+            <div className="flex items-center gap-1.5">
+              {PAYMENT_BADGES.map((badge) => (
+                <span
+                  key={badge}
+                  className="text-[10px] font-semibold px-2 py-1 rounded bg-[#3A2E2B] text-[#E8E1D6] border border-[#4A3E3B]"
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
+
+        <p className="text-xs text-[#8C8577] mt-4">
+          © {new Date().getFullYear()} Vastramaya. All rights reserved. · Woven with love in
+          India.
+        </p>
       </div>
+
+      {/* Scroll to top */}
+      <button
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+        className="fixed bottom-6 right-6 w-11 h-11 rounded-full bg-[#8B1E3F] text-white
+          flex items-center justify-center shadow-lg hover:bg-[#6E1731] transition-colors z-30"
+      >
+        <ArrowUp size={18} />
+      </button>
     </footer>
   );
 };
