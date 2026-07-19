@@ -61,7 +61,7 @@ export const logout = createAsyncThunk(
 
 export const forgotPassword = createAsyncThunk(
   "auth/password/forgot",
-  async (email, thunkAPI) => {
+  async ({email}, thunkAPI) => {
     try {
       const res = await axiosInstance.post(
         "/auth/password/forgot?frontendUrl=http://localhost:5173",

@@ -6,7 +6,7 @@ export default function Newsletter() {
   const [sent, setSent] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-[#7A1E3A] text-[#F5F1E8]">
+    <section className="relative overflow-hidden bg-[#7A1E3A] text-[#F5F1E8] w-100">
       <div
         className="absolute inset-0 opacity-10"
         style={{

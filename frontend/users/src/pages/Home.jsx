@@ -25,8 +25,9 @@ const Index = () => {
           />
         )}
         <FeatureSection />
-        <NewsletterSection />
+       
       </div>
+      <NewsletterSection/>
     </div>
   );
 };

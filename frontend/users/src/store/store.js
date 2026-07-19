@@ -12,5 +12,6 @@ export const store = configureStore({
     cart: cartReducer,
     product: productReducer,
     order: orderReducer,
+  
   },
 });

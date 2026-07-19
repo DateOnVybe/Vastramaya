@@ -68,7 +68,7 @@ const CartSidebar = () => {
               Explore our collection and find your next drape.
             </p>
             <Link
-              to={"/product"}
+              to={"/products"}
               onClick={close}
               className="mt-5 inline-block rounded-lg bg-[#8B1E3F] text-white text-sm font-medium
                 px-6 py-2.5 hover:bg-[#6E1731] transition-colors"
