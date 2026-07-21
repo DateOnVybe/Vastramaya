@@ -2,7 +2,7 @@ import React from "react";
 import { Wallet, PackageCheck, TrendingUp, TrendingDown, AlertTriangle, BarChart4, UserPlus } from "lucide-react";
 import { useSelector } from "react-redux";
 
-const money = (n) => `$${Number(n || 0).toFixed(2)}`;
+const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 const MiniSummary = () => {
   const {

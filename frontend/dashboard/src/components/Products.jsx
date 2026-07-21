@@ -29,7 +29,7 @@ const ZARI_PATTERN =
      </svg>`
   );
 
-const money = (n) => `$${Number(n || 0).toFixed(2)}`;
+const money = (n) => `₹${Number(n || 0).toFixed(2)}`;
 
 const Products = () => {
   const [selectedProduct, setSelectedProduct] = useState(null);

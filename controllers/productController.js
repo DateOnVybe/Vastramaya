@@ -51,7 +51,7 @@ export const createProduct = catchAsyncErrors(async (req, res, next) => {
     [
       name,
       description,
-      price / 96,
+      price ,
       category,
       stock,
       JSON.stringify(uploadedImages),

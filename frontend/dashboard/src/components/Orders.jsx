@@ -26,7 +26,7 @@ const STATUS_STYLES = {
   cancelled: "bg-[#8B1E3F]/10 text-[#8B1E3F]",
 };
 
-const money = (n) => `$${Number(n || 0).toFixed(2)}`;
+const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 const formatDate = (iso) => {
   if (!iso) return "—";

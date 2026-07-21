@@ -2,7 +2,7 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { PackageX } from "lucide-react";
 
-const money = (n) => `$${Number(n || 0).toFixed(2)}`;
+const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 const TopSellingProducts = () => {
   const { topSellingProducts } = useSelector((state) => state.admin);
