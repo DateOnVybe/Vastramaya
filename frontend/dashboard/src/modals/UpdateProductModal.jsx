@@ -64,8 +64,10 @@ const categoryOptions = [
       category: formData.category,
       stock: formData.stock,
     };
-
+   console.log(data);
+console.log(selectedProduct);
     dispatch(updateProduct(data, selectedProduct.id));
+    
   };
 
   return (

@@ -135,12 +135,7 @@ const Login = () => {
           >
             Sign in to your account
           </h2>
-          <p className="text-sm text-[#7A6A5E] mb-9" style={{ fontFamily: "Inter, sans-serif" }}>
-            New here?{" "}
-            <Link to="/register" className="text-[#8A2A3A] font-medium hover:underline">
-              Create an account
-            </Link>
-          </p>
+      
 
           <form onSubmit={handleLogin} className="space-y-5" style={{ fontFamily: "Inter, sans-serif" }}>
             <div>

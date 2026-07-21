@@ -78,7 +78,7 @@ const SideBar = () => {
           <div className="relative px-5 pt-6 pb-4">
             <div className="flex items-center justify-between">
               <button
-                onClick={() => navigate("/dashboard")}
+                onClick={() => navigate("/")}
                 className="flex items-center gap-3 group"
               >
                 <span
@@ -95,7 +95,7 @@ const SideBar = () => {
                       className="block text-xl leading-tight text-[#2A2420] tracking-wide"
                       style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
-                      Vastralyam
+                      VastraMaya
                     </span>
                     <span className="block text-[10px] uppercase tracking-[0.18em] text-[#8C8577]">
                       Admin Studio

@@ -13,7 +13,7 @@ import {
 import Header from "./Header";
 import CreateProductModal from "../modals/CreateProductModal";
 import UpdateProductModal from "../modals/UpdateProductModal";
-import {ViewProductModal}from "../modals/ViewProductModal";
+import { ViewProductModal } from "../modals/ViewProductModal";
 import { fetchAllProducts, deleteProduct } from "../store/slices/productsSlice";
 import {
   toggleCreateProductModal,
@@ -45,7 +45,7 @@ const Products = () => {
     isUpdateProductModalOpened,
   } = useSelector((state) => state.extra);
 
-  const { loading, products, totalProducts ,  fetchingProducts } = useSelector((state) => state.product);
+  const { products, totalProducts, fetchingProducts } = useSelector((state) => state.product);
 
   useEffect(() => {
     dispatch(fetchAllProducts(page));
@@ -151,7 +151,7 @@ const Products = () => {
 
         {/* Table card */}
         <div className="bg-white border border-[#EFE8DA] rounded-2xl overflow-hidden shadow-sm">
-          {loading ? (
+          {fetchingProducts ? (
             <div className="p-16 text-center text-sm text-[#8C8577]">Loading products…</div>
           ) : filteredProducts.length === 0 ? (
             <div className="p-16 flex flex-col items-center text-center">
@@ -177,7 +177,9 @@ const Products = () => {
                 </thead>
                 <tbody>
                   {filteredProducts.map((product) => {
-                    const lowStock = product.stock_qty <= 5;
+                    const inStock = product.stock > 0;
+                    const lowStock = inStock && product.stock <= 5;
+
                     return (
                       <tr
                         key={product.id}
@@ -186,9 +188,9 @@ const Products = () => {
                       >
                         <td className="px-5 py-3">
                           <div className="flex items-center gap-3">
-                            {product.images?.[0] ? (
+                            {product.images?.[0]?.url ? (
                               <img
-                                src={product.images[0]}
+                                src={product.images[0].url}
                                 alt={product.name}
                                 className="w-10 h-10 rounded-md object-cover border border-[#EFE8DA]"
                               />
@@ -203,40 +205,31 @@ const Products = () => {
                           </div>
                         </td>
                         <td className="px-3 py-3 text-[#5B564E]">
-                          {product.categories?.name || "Uncategorized"}
+                          {product.category || "Uncategorized"}
                         </td>
                         <td className="px-3 py-3">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-medium text-[#2A2420]">
-                              {money(product.discount_price || product.price)}
-                            </span>
-                            {product.discount_price && (
-                              <span className="text-xs text-[#A79E8E] line-through">
-                                {money(product.price)}
-                              </span>
-                            )}
-                          </div>
+                          <span className="font-medium text-[#2A2420]">{money(product.price)}</span>
                         </td>
                         <td className="px-3 py-3">
                           <span
                             className={`text-xs font-medium px-2 py-0.5 rounded-full
                               ${
-                                !product.in_stock
+                                !inStock
                                   ? "bg-[#8B1E3F]/10 text-[#8B1E3F]"
                                   : lowStock
                                   ? "bg-[#D4AF37]/15 text-[#8A6D1F]"
                                   : "bg-[#3E7A4E]/10 text-[#3E7A4E]"
                               }`}
                           >
-                            {!product.in_stock ? "Out of stock" : product.stock_qty}
+                            {!inStock ? "Out of stock" : product.stock}
                           </span>
                         </td>
                         <td className="px-3 py-3">
                           <div className="flex items-center gap-1 text-[#2A2420]">
                             <Star size={13} className="text-yellow-500 fill-yellow-500" />
-                            <span>{product.rating_avg || 0}</span>
+                            <span>{Number(product.ratings || 0).toFixed(1)}</span>
                             <span className="text-xs text-[#8C8577]">
-                              ({product.rating_count || 0})
+                              ({product.review_count || 0})
                             </span>
                           </div>
                         </td>
@@ -267,16 +260,18 @@ const Products = () => {
               {/* Mobile cards */}
               <div className="md:hidden divide-y divide-[#F3EEE2]">
                 {filteredProducts.map((product) => {
-                  const lowStock = product.stock_qty <= 5;
+                  const inStock = product.stock > 0;
+                  const lowStock = inStock && product.stock <= 5;
+
                   return (
                     <div
                       key={product.id}
                       onClick={() => openRow(product)}
                       className="p-4 flex items-center gap-3 cursor-pointer active:bg-[#F9F6EF]"
                     >
-                      {product.images?.[0] ? (
+                      {product.images?.[0]?.url ? (
                         <img
-                          src={product.images[0]}
+                          src={product.images[0].url}
                           alt={product.name}
                           className="w-12 h-12 rounded-md object-cover border border-[#EFE8DA] shrink-0"
                         />
@@ -288,27 +283,27 @@ const Products = () => {
                       <div className="min-w-0 flex-1">
                         <p className="text-[#2A2420] font-medium truncate">{product.name}</p>
                         <p className="text-xs text-[#8C8577] truncate">
-                          {product.categories?.name || "Uncategorized"}
+                          {product.category || "Uncategorized"}
                         </p>
                         <div className="flex items-center gap-3 mt-1">
                           <span className="text-sm font-medium text-[#2A2420]">
-                            {money(product.discount_price || product.price)}
+                            {money(product.price)}
                           </span>
                           <span className="text-xs flex items-center gap-0.5 text-[#2A2420]">
                             <Star size={11} className="text-yellow-500 fill-yellow-500" />
-                            {product.rating_avg || 0}
+                            {Number(product.ratings || 0).toFixed(1)}
                           </span>
                           <span
                             className={`text-xs font-medium px-2 py-0.5 rounded-full
                               ${
-                                !product.in_stock
+                                !inStock
                                   ? "bg-[#8B1E3F]/10 text-[#8B1E3F]"
                                   : lowStock
                                   ? "bg-[#D4AF37]/15 text-[#8A6D1F]"
                                   : "bg-[#3E7A4E]/10 text-[#3E7A4E]"
                               }`}
                           >
-                            {!product.in_stock ? "Out" : product.stock_qty}
+                            {!inStock ? "Out" : product.stock}
                           </span>
                         </div>
                       </div>
@@ -400,13 +395,13 @@ const Products = () => {
       )}
       {isUpdateProductModalOpened && (
         <UpdateProductModal
-          product={selectedProduct}
+          selectedProduct={selectedProduct}
           onClose={() => dispatch(toggleUpdateProductModal())}
         />
       )}
       {isViewProductModalOpened && (
         <ViewProductModal
-          product={selectedProduct}
+          selectedProduct={selectedProduct}
           onClose={() => dispatch(toggleViewProductModal())}
         />
       )}

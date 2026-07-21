@@ -42,7 +42,7 @@ const Header = () => {
 
         <button
           type="button"
-          onClick={() => navigate("/profile")}
+          onClick={() => navigate("/")}
           className="flex items-center gap-2 rounded-full pr-1 hover:ring-2 hover:ring-[#D4AF37]/40 transition"
           aria-label="Go to profile"
         >
