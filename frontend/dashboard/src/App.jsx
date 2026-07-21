@@ -23,18 +23,18 @@ import { fetchAllProducts } from "./store/slices/productsSlice";
 
 function App() {
    const {openedComponent} = useSelector((state) => state.extra);
-     const {user , isAuthenticated} = useSelector((state) => state.extra);
+     const {user , isAuthenticated} = useSelector((state) => state.auth);
      const dispatch = useDispatch();
      useEffect(()=>{
       dispatch(getUser());
-     },[]);
+     },[dispatch]);
 
        useEffect(()=>{
         if(isAuthenticated){
           dispatch(getDashboardStats());
-          dispatch(fetchAllProducts());
+          dispatch(fetchAllProducts({}));
         }
-     },[isAuthenticated]);
+     },[dispatch ,isAuthenticated]);
    const renderDashboardContent = () => {
     switch (openedComponent) {
       case "Dashboard":

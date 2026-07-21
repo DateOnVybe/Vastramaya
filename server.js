@@ -1,5 +1,7 @@
 import app from "./app.js";
+import cors from "cors";
 import { v2 as cloudinary } from "cloudinary";
+
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLIENT_NAME,

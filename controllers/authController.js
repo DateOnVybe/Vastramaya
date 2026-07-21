@@ -79,6 +79,8 @@ export const logout = catchAsyncErrors(async (req, res, next) => {
 });
 
 export const forgotPassword = catchAsyncErrors(async (req, res, next) => {
+    console.log("Body:", req.body);
+  console.log("Email:", req.body.email);
   const { email } = req.body;
   const { frontendUrl } = req.query;
   let userResult = await database.query(
@@ -112,6 +114,7 @@ export const forgotPassword = catchAsyncErrors(async (req, res, next) => {
       message: `Email sent to ${user.email} successfully.`,
     });
   } catch (error) {
+      console.error(error);
     await database.query(
       `UPDATE users SET reset_password_token = NULL, reset_password_expire = NULL WHERE email = $1`,
       [email]

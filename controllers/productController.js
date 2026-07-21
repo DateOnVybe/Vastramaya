@@ -5,9 +5,21 @@ import database from "../database/db.js";
 import { getAIRecommendation } from "../utils/getAIRecommendation.js";
 
 export const createProduct = catchAsyncErrors(async (req, res, next) => {
+   console.log(req.body);
+  console.log(req.files);
   const { name, description, price, category, stock } = req.body;
   const created_by = req.user.id;
+   console.log("Uploading to Cloudinary...");
 
+    // your existing code
+
+    console.log("Cloudinary uploaded");
+
+    console.log("Inserting into database...");
+
+    // INSERT query
+
+    console.log("Inserted successfully");
   if (!name || !description || !price || !category || !stock) {
     return next(
       new ErrorHandler("Please provide complete product details.", 400)
@@ -22,7 +34,7 @@ export const createProduct = catchAsyncErrors(async (req, res, next) => {
 
     for (const image of images) {
       const result = await cloudinary.uploader.upload(image.tempFilePath, {
-        folder: "Ecommerce_Product_Images",
+        folder: "saree_Product_Images",
         width: 1000,
         crop: "scale",
       });
@@ -39,7 +51,7 @@ export const createProduct = catchAsyncErrors(async (req, res, next) => {
     [
       name,
       description,
-      price / 283,
+      price / 96,
       category,
       stock,
       JSON.stringify(uploadedImages),

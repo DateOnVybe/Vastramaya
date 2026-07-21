@@ -5,12 +5,16 @@ import { Star, ShoppingCart, Heart, Share2, Plus, Minus, Loader, ZoomIn,Shopping
 import ReviewsContainer from "../components/Products/ReviewsContainer";
 import { fetchProductDetails } from "../store/slices/productSlice";
 import { addToCart } from "../store/slices/cartSlice";
+import {useNavigate} from "react-router-dom";
 
 const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 const ProductDetail = () => {
   const { id } = useParams();
+
   const dispatch = useDispatch();
+
+  const navigate=useNavigate();
 
   const product = useSelector((state) => state.product?.productDetails);
   const { loading, productReviews } = useSelector((state) => state.product);
@@ -34,7 +38,7 @@ const ProductDetail = () => {
       console.error("Failed to copy URL:",error);
      });
   }
-  const navigate=useNavigate();
+ 
   const handleBuyNow=()=>{
     dispatch(addToCart({ product, quantity }));
     navigate("/payment");

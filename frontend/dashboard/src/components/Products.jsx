@@ -13,8 +13,8 @@ import {
 import Header from "./Header";
 import CreateProductModal from "../modals/CreateProductModal";
 import UpdateProductModal from "../modals/UpdateProductModal";
-import ViewProductModal from "../modals/ViewProductModal";
-import { fetchAllProducts, deleteProduct } from "../store/slices/productSlice";
+import {ViewProductModal}from "../modals/ViewProductModal";
+import { fetchAllProducts, deleteProduct } from "../store/slices/productsSlice";
 import {
   toggleCreateProductModal,
   toggleUpdateProductModal,

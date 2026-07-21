@@ -67,7 +67,7 @@ export const createNewProduct = (data) => async (dispatch) => {
   dispatch(productSlice.actions.createProductRequest());
   try {
     const res = await axiosInstance.post("/product/admin/create", data);
-    dispatch(productSlice.actions.createProductSuccess(res.data.data));
+    dispatch(productSlice.actions.createProductSuccess(res.data.product));
     toast.success(res.data.message || "Product created successfully");
     dispatch(toggleCreateProductModal());
   } catch (error) {
@@ -82,8 +82,8 @@ export const fetchAllProducts = (page = 1) => async (dispatch) => {
     const res = await axiosInstance.get(`/product?page=${page}`);
     dispatch(
       productSlice.actions.getAllProductsSuccess({
-        products: res.data.data,
-        totalProducts: res.data.total,
+        products: res.data.products,       // was: res.data.data
+        totalProducts: res.data.totalProducts, // was: res.data.total
       })
     );
   } catch (error) {
@@ -96,7 +96,7 @@ export const updateProduct = (data, id) => async (dispatch) => {
   dispatch(productSlice.actions.updateProductRequest());
   try {
     const res = await axiosInstance.put(`/product/admin/update/${id}`, data);
-    dispatch(productSlice.actions.updateProductSuccess(res.data.data));
+    dispatch(productSlice.actions.updateProductSuccess(res.data.updatedProduct)); // was: res.data.data
     toast.success(res.data.message || "Product updated successfully");
     dispatch(toggleUpdateProductModal());
   } catch (error) {

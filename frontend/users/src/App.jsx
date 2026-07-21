@@ -50,11 +50,11 @@ const App = () => {
       page: 1,
     }));
   }, [dispatch]);
-  useEffect(() => {
-     if (authUser) {
-       dispatch(fetchWishlist());
-     }
-   }, [dispatch, authUser]);
+  // useEffect(() => {
+  //    if (authUser) {
+  //      dispatch(fetchWishlist());
+  //    }
+  //  }, [dispatch, authUser]);
 
   // Block first paint only while the initial session check is in flight
   if (isCheckingAuth) {
