@@ -14,17 +14,22 @@ const Cart = () => {
 
   const [removingId, setRemovingId] = useState(null);
 
-  const updateQuantity = (id, quantity) => {
-    if (quantity <= 0) {
-      dispatch(removeFromCart(id));
+  // slice adds a delta to the existing quantity, so pass +1/-1, not an absolute value
+  const increaseQuantity = (productId) => {
+    dispatch(updateCartQuantity({ id: productId, quantity: 1 }));
+  };
+
+  const decreaseQuantity = (productId, currentQuantity) => {
+    if (currentQuantity <= 1) {
+      dispatch(removeFromCart(productId));
     } else {
-      dispatch(updateCartQuantity({ id, quantity }));
+      dispatch(updateCartQuantity({ id: productId, quantity: -1 }));
     }
   };
 
-  const handleRemove = (id) => {
-    setRemovingId(id);
-    dispatch(removeFromCart(id));
+  const handleRemove = (productId) => {
+    setRemovingId(productId);
+    dispatch(removeFromCart(productId));
   };
 
   const items = cart || [];
@@ -78,7 +83,7 @@ const Cart = () => {
           <div className="space-y-4">
             {items.map((item) => (
               <div
-                key={item.id}
+                key={item.product.id}
                 className="flex gap-4 bg-white border border-[#EFE8DA] rounded-2xl p-4 md:p-5"
               >
                 <Link to={`/product/${item.product.slug || item.product.id}`} className="shrink-0">
@@ -98,7 +103,7 @@ const Cart = () => {
                       {item.product.name}
                     </Link>
                     <button
-                      onClick={() => handleRemove(item.id)}
+                      onClick={() => handleRemove(item.product.id)}
                       aria-label="Remove item"
                       className="text-[#A79E8E] hover:text-[#8B1E3F] transition shrink-0"
                     >
@@ -119,7 +124,7 @@ const Cart = () => {
                   <div className="mt-auto flex items-center justify-between pt-3">
                     <div className="flex items-center border border-[#E7DFD1] rounded-full">
                       <button
-                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                        onClick={() => decreaseQuantity(item.product.id, item.quantity)}
                         className="w-8 h-8 flex items-center justify-center text-[#5B564E] hover:text-[#8B1E3F] transition"
                         aria-label="Decrease quantity"
                       >
@@ -127,7 +132,7 @@ const Cart = () => {
                       </button>
                       <span className="w-8 text-center text-sm text-[#2A2420]">{item.quantity}</span>
                       <button
-                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                        onClick={() => increaseQuantity(item.product.id)}
                         className="w-8 h-8 flex items-center justify-center text-[#5B564E] hover:text-[#8B1E3F] transition"
                         aria-label="Increase quantity"
                       >

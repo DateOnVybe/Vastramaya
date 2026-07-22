@@ -1,20 +1,18 @@
 import { useEffect, useState, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Star, ShoppingCart, Heart, Share2, Plus, Minus, Loader, ZoomIn,ShoppingBag } from "lucide-react";
+import { toast } from "react-toastify";
+import { Star, ShoppingCart, Heart, Share2, Plus, Minus, ZoomIn, ShoppingBag } from "lucide-react";
 import ReviewsContainer from "../components/Products/ReviewsContainer";
 import { fetchProductDetails } from "../store/slices/productSlice";
 import { addToCart } from "../store/slices/cartSlice";
-import {useNavigate} from "react-router-dom";
 
 const money = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 const ProductDetail = () => {
   const { id } = useParams();
-
   const dispatch = useDispatch();
-
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
   const product = useSelector((state) => state.product?.productDetails);
   const { loading, productReviews } = useSelector((state) => state.product);
@@ -28,21 +26,7 @@ const ProductDetail = () => {
   const [isZooming, setIsZooming] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 0, y: 0 });
   const imageRef = useRef(null);
-  const handleCopyURL=()=>{
-     const currentURL=window.location.href;
-     navigator.clipboard.writeText(currentURL)
-     .then(()=>{
-      toast.success("URL copied to clipboard!",currentURL);
-     })
-     .catch((error)=>{
-      console.error("Failed to copy URL:",error);
-     });
-  }
- 
-  const handleBuyNow=()=>{
-    dispatch(addToCart({ product, quantity }));
-    navigate("/payment");
-  }
+
   useEffect(() => {
     dispatch(fetchProductDetails(id));
     setSelectedImage(0);
@@ -52,6 +36,24 @@ const ProductDetail = () => {
 
   const handleAddToCart = () => {
     dispatch(addToCart({ product, quantity }));
+  };
+
+  const handleBuyNow = () => {
+    dispatch(addToCart({ product, quantity }));
+    navigate("/payment");
+  };
+
+  const handleCopyURL = () => {
+    const currentURL = window.location.href;
+    navigator.clipboard
+      .writeText(currentURL)
+      .then(() => {
+        toast.success("Link copied to clipboard!");
+      })
+      .catch((error) => {
+        console.error("Failed to copy URL:", error);
+        toast.error("Couldn't copy the link. Please try again.");
+      });
   };
 
   const handleMouseMove = (e) => {
@@ -78,7 +80,7 @@ const ProductDetail = () => {
     );
   }
 
-  // Not found state (only after loading has finished with no product)
+  // Not found state
   if (!loading && !product?.id) {
     return (
       <div className="min-h-screen bg-[#FBF8F3] flex items-center justify-center text-center px-4">
@@ -156,9 +158,9 @@ const ProductDetail = () => {
 
           {/* Info */}
           <div>
-            {product.categories?.name && (
+            {product.category && (
               <p className="text-[11px] uppercase tracking-[0.25em] text-[#D4AF37] mb-2">
-                {product.categories.name}
+                {product.category}
               </p>
             )}
             <h1
@@ -207,7 +209,7 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* Quantity + actions */}
+            {/* Quantity */}
             <div className="flex items-center gap-3 mt-7">
               <div className="flex items-center border border-[#E7DFD1] rounded-full">
                 <button
@@ -226,15 +228,36 @@ const ProductDetail = () => {
               </div>
 
               <button
+                aria-label="Add to wishlist"
+                className="w-11 h-11 flex items-center justify-center rounded-full border border-[#E7DFD1]
+                  text-[#5B564E] hover:text-[#8B1E3F] hover:border-[#8B1E3F]/40 transition"
+              >
+                <Heart size={17} />
+              </button>
+              <button
+                onClick={handleCopyURL}
+                aria-label="Share"
+                className="w-11 h-11 flex items-center justify-center rounded-full border border-[#E7DFD1]
+                  text-[#5B564E] hover:text-[#8B1E3F] hover:border-[#8B1E3F]/40 transition"
+              >
+                <Share2 size={17} />
+              </button>
+            </div>
+
+            {/* Add to Cart / Buy Now */}
+            <div className="flex items-center gap-3 mt-3">
+              <button
                 onClick={handleAddToCart}
                 disabled={product.stock === 0}
-                className="flex-1 flex items-center justify-center gap-2 rounded-full bg-[#8B1E3F] text-white
-                  text-sm font-medium py-3 hover:bg-[#6E1731] transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 flex items-center justify-center gap-2 rounded-full border border-[#8B1E3F]
+                  text-[#8B1E3F] text-sm font-medium py-3 hover:bg-[#8B1E3F]/6 transition
+                  disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent"
               >
                 <ShoppingCart size={16} />
-                {product.stock === 0 ? "Out of Stock" : "Add to Cart"}
+                Add to Cart
               </button>
-                   <button
+
+              <button
                 onClick={handleBuyNow}
                 disabled={product.stock === 0}
                 className="flex-1 flex items-center justify-center gap-2 rounded-full bg-[#8B1E3F] text-white
@@ -243,23 +266,6 @@ const ProductDetail = () => {
                 <ShoppingBag size={16} />
                 {product.stock === 0 ? "Out of Stock" : "Buy Now"}
               </button>
-
-              <button
-                aria-label="Add to wishlist"
-                className="w-11 h-11 flex items-center justify-center rounded-full border border-[#E7DFD1]
-                  text-[#5B564E] hover:text-[#8B1E3F] hover:border-[#8B1E3F]/40 transition"
-              >
-                <Heart size={17} />
-              </button>
-              <button
-              onClick={handleCopyURL}
-                aria-label="Share"
-                className="w-11 h-11 flex items-center justify-center rounded-full border border-[#E7DFD1]
-                  text-[#5B564E] hover:text-[#8B1E3F] hover:border-[#8B1E3F]/40 transition"
-              >
-                <Share2 size={17} />
-              </button>
-             
             </div>
 
             {/* Tabs */}
@@ -315,4 +321,4 @@ const ProductDetail = () => {
   );
 };
 
-export default ProductDetail;   ``
+export default ProductDetail;
