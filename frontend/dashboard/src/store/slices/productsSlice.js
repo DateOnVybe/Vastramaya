@@ -10,6 +10,8 @@ const productSlice = createSlice({
     fetchingProducts: false,
     products: [],
     totalProducts: 0,
+    newProducts: [],
+    topRatedProducts: [],
   },
   reducers: {
     createProductRequest(state) {
@@ -31,6 +33,8 @@ const productSlice = createSlice({
       state.fetchingProducts = false;
       state.products = action.payload.products;
       state.totalProducts = action.payload.totalProducts;
+      state.newProducts = action.payload.newProducts;
+      state.topRatedProducts = action.payload.topRatedProducts;
     },
     getAllProductsFailed(state) {
       state.fetchingProducts = false;
@@ -82,8 +86,10 @@ export const fetchAllProducts = (page = 1) => async (dispatch) => {
     const res = await axiosInstance.get(`/product?page=${page}`);
     dispatch(
       productSlice.actions.getAllProductsSuccess({
-        products: res.data.products,       // was: res.data.data
-        totalProducts: res.data.totalProducts, // was: res.data.total
+        products: res.data.products,
+        totalProducts: res.data.totalProducts,
+        newProducts: res.data.newProducts,
+        topRatedProducts: res.data.topRatedProducts,
       })
     );
   } catch (error) {
@@ -96,7 +102,7 @@ export const updateProduct = (data, id) => async (dispatch) => {
   dispatch(productSlice.actions.updateProductRequest());
   try {
     const res = await axiosInstance.put(`/product/admin/update/${id}`, data);
-    dispatch(productSlice.actions.updateProductSuccess(res.data.updatedProduct)); // was: res.data.data
+    dispatch(productSlice.actions.updateProductSuccess(res.data.updatedProduct));
     toast.success(res.data.message || "Product updated successfully");
     dispatch(toggleUpdateProductModal());
   } catch (error) {

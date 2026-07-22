@@ -47,6 +47,33 @@ export const ViewProductModal = ({ selectedProduct }) => {
                 <strong>Ratings:</strong> ⭐ {selectedProduct.ratings}
               </p>
               <p>
+                <strong>Specifications:</strong>{" "}
+                {selectedProduct.specifications.length > 0 ? (
+                  <ul className="list-disc list-inside">
+                    {selectedProduct.specifications.map((spec, idx) => (
+                      <li key={idx}>
+                        <strong>{spec.label}:</strong> {spec.value}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>No specifications available.</p>
+                )}
+              </p>
+              <p>
+                <strong>Care Instructions:</strong>{" "}
+                {selectedProduct.care.length > 0 ? (
+                  <ul className="list-disc list-inside">  
+                  {selectedProduct.care.map((care, idx) => (  
+
+                    <li key={idx}>{care}</li>
+                  ))}
+                  </ul>
+                ) : (
+                  <p>No care instructions available.</p>
+                )}
+              </p>
+              <p>
                 <strong>Stock:</strong>{" "}
                 {selectedProduct.stock > 0
                   ? `In Stock (${selectedProduct.stock})`

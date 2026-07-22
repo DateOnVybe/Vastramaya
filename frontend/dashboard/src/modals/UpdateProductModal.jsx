@@ -78,9 +78,14 @@ const UpdateProductModal = ({ selectedProduct }) => {
       stock: formData.stock,
       specifications: formData.specifications,
       care: formData.care,
-    };
+    };console.log("Selected Product:", selectedProduct);
+console.log("Product ID:", selectedProduct?.id);
+console.log("DATA SENT:", data);
+console.log("SPECIFICATIONS:", data.specifications);
+console.log("CARE:", data.care);
 
-    dispatch(updateProduct({ id: selectedProduct.id, data }));
+
+   dispatch(updateProduct(data, selectedProduct.id));
   };
 
   if (!selectedProduct) return null;
