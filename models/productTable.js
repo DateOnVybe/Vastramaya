@@ -17,6 +17,13 @@ export async function createProductsTable() {
          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
          FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE CASCADE);`;
     await database.query(query);
+
+    // Backfill columns for tables created before this schema existed
+    await database.query(`
+      ALTER TABLE products
+      ADD COLUMN IF NOT EXISTS specifications JSONB DEFAULT '[]'::JSONB,
+      ADD COLUMN IF NOT EXISTS care JSONB DEFAULT '[]'::JSONB;
+    `);
   } catch (error) {
     console.error("❌ Failed To Create Products Table.", error);
     process.exit(1);

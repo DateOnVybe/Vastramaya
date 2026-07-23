@@ -5,25 +5,23 @@ import database from "../database/db.js";
 import { getAIRecommendation } from "../utils/getAIRecommendation.js";
 
 export const createProduct = catchAsyncErrors(async (req, res, next) => {
-   console.log(req.body);
-  console.log(req.files);
   const { name, description, price, category, stock } = req.body;
   const created_by = req.user.id;
-   console.log("Uploading to Cloudinary...");
 
-    // your existing code
-
-    console.log("Cloudinary uploaded");
-
-    console.log("Inserting into database...");
-
-    // INSERT query
-
-    console.log("Inserted successfully");
   if (!name || !description || !price || !category || !stock) {
     return next(
       new ErrorHandler("Please provide complete product details.", 400)
     );
+  }
+
+  // specifications/care arrive as JSON strings via FormData
+  let specifications = [];
+  let care = [];
+  try {
+    if (req.body.specifications) specifications = JSON.parse(req.body.specifications);
+    if (req.body.care) care = JSON.parse(req.body.care);
+  } catch (err) {
+    return next(new ErrorHandler("Invalid specifications or care format.", 400));
   }
 
   let uploadedImages = [];
@@ -47,14 +45,17 @@ export const createProduct = catchAsyncErrors(async (req, res, next) => {
   }
 
   const product = await database.query(
-    `INSERT INTO products (name, description, price, category, stock, images, created_by) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+    `INSERT INTO products (name, description, price, category, stock, images, specifications, care, created_by) 
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *`,
     [
       name,
       description,
-      price ,
+      price,
       category,
       stock,
       JSON.stringify(uploadedImages),
+      JSON.stringify(specifications),
+      JSON.stringify(care),
       created_by,
     ]
   );
@@ -192,23 +193,38 @@ export const fetchAllProducts = catchAsyncErrors(async (req, res, next) => {
 
 export const updateProduct = catchAsyncErrors(async (req, res, next) => {
   const { productId } = req.params;
-  const { name, description, price, category, stock } = req.body;
+  const { name, description, price, category, stock, specifications, care } = req.body;
 
   if (!name || !description || !price || !category || !stock) {
     return next(
       new ErrorHandler("Please provide complete product details.", 400)
     );
   }
+
   const product = await database.query("SELECT * FROM products WHERE id = $1", [
     productId,
   ]);
   if (product.rows.length === 0) {
     return next(new ErrorHandler("Product not found.", 404));
   }
+
   const result = await database.query(
-    `UPDATE products SET name = $1, description = $2, price = $3, category = $4, stock = $5 WHERE id = $6 RETURNING *`,
-    [name, description, price / 283, category, stock, productId]
+    `UPDATE products 
+     SET name = $1, description = $2, price = $3, category = $4, stock = $5,
+         specifications = COALESCE($6, specifications), care = COALESCE($7, care)
+     WHERE id = $8 RETURNING *`,
+    [
+      name,
+      description,
+      price,
+      category,
+      stock,
+      specifications !== undefined ? JSON.stringify(specifications) : null,
+      care !== undefined ? JSON.stringify(care) : null,
+      productId,
+    ]
   );
+
   res.status(200).json({
     success: true,
     message: "Product updated successfully.",
@@ -404,82 +420,14 @@ export const fetchAIFilteredProducts = catchAsyncErrors(
 
     const filterKeywords = (query) => {
       const stopWords = new Set([
-        "the",
-        "they",
-        "them",
-        "then",
-        "I",
-        "we",
-        "you",
-        "he",
-        "she",
-        "it",
-        "is",
-        "a",
-        "an",
-        "of",
-        "and",
-        "or",
-        "to",
-        "for",
-        "from",
-        "on",
-        "who",
-        "whom",
-        "why",
-        "when",
-        "which",
-        "with",
-        "this",
-        "that",
-        "in",
-        "at",
-        "by",
-        "be",
-        "not",
-        "was",
-        "were",
-        "has",
-        "have",
-        "had",
-        "do",
-        "does",
-        "did",
-        "so",
-        "some",
-        "any",
-        "how",
-        "can",
-        "could",
-        "should",
-        "would",
-        "there",
-        "here",
-        "just",
-        "than",
-        "because",
-        "but",
-        "its",
-        "it's",
-        "if",
-        ".",
-        ",",
-        "!",
-        "?",
-        ">",
-        "<",
-        ";",
-        "`",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9",
-        "10",
+        "the", "they", "them", "then", "I", "we", "you", "he", "she", "it",
+        "is", "a", "an", "of", "and", "or", "to", "for", "from", "on", "who",
+        "whom", "why", "when", "which", "with", "this", "that", "in", "at",
+        "by", "be", "not", "was", "were", "has", "have", "had", "do", "does",
+        "did", "so", "some", "any", "how", "can", "could", "should", "would",
+        "there", "here", "just", "than", "because", "but", "its", "it's",
+        "if", ".", ",", "!", "?", ">", "<", ";", "`",
+        "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
       ]);
 
       return query
