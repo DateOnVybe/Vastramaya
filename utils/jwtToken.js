@@ -1,6 +1,8 @@
 import jwt from "jsonwebtoken";
 
 export const sendToken = (user, statusCode, message, res) => {
+   console.log("JWT_SECRET_KEY:", process.env.JWT_SECRET_KEY);
+  console.log("JWT_EXPIRES_IN:", process.env.JWT_EXPIRES_IN);
   const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET_KEY, {
     expiresIn: process.env.JWT_EXPIRES_IN,
   });

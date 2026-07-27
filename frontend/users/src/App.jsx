@@ -38,6 +38,16 @@ const App = () => {
   useEffect(() => {
     dispatch(getUser());
   }, [dispatch]);
+  useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  const oauthToken = params.get("token");
+  if (oauthToken) {
+    localStorage.setItem("token", oauthToken); // or however your axiosInstance reads the token
+    dispatch(getUser());
+    // Clean the token out of the URL bar
+    window.history.replaceState({}, "", window.location.pathname);
+  }
+}, [dispatch]);
 
   // Load products once on mount
   useEffect(() => {
