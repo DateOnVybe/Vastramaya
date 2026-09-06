@@ -15,10 +15,10 @@ export async function createUserTable() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
         ALTER TABLE users
-  ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) UNIQUE,
-  ALTER COLUMN password DROP NOT NULL;
-  ALTER TABLE users
-ADD COLUMN is_verified BOOLEAN DEFAULT FALSE;
+          ADD COLUMN IF NOT EXISTS google_id VARCHAR(255) UNIQUE,
+          ALTER COLUMN password DROP NOT NULL;
+        ALTER TABLE users
+          ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE;
     `;
     await database.query(query);
   } catch (error) {
